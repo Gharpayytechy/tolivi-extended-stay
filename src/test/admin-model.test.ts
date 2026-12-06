@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addNights } from '@/features/explore/inventory';
+import { addNights } from '@/features/toliv/stay-rules';
 import { applyAction, availabilityError, blankEnquiry, blankProperty, completeness, emptyFilters, emptyWorkspace, id, metrics, parseEnquiry, quoteMath, reportCsv, today, workspaceSchema, type Enquiry, type Quote, type Workspace } from '@/features/admin/model';
 function fixture(){return applyAction(emptyWorkspace(),{type:'training'});}
 function first<T>(rows:T[]):T{const value=rows[0];if(!value)throw new Error('Missing fixture');return value;}

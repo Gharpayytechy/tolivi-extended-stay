@@ -10,7 +10,7 @@ import {
   type Filters,
   type Workspace,
 } from "./model";
-export const adminStorageKey = "xplore-admin-training-v1";
+export const adminStorageKey = "toliv-admin-training-v1";
 const Context = createContext<{
   w: Workspace;
   ready: boolean;

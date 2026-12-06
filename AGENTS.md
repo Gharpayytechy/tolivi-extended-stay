@@ -29,34 +29,11 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Explore architecture
-- Keep sourced catalogue records in `catalogue.ts` and shared request/date/search rules in `inventory.ts`; exact quotes and date availability remain unknown so all journeys stay truthful.
-- Keep Explore routes as thin typed adapters; the `/explore` parent renders Outlet and shared presentation lives in feature modules to avoid duplicate shells.
-- Persist only saved IDs, comparison IDs and non-sensitive unsent plans in a versioned browser provider; never mark contact handoffs as sent because external delivery cannot be verified.
-- Store official photograph assets as pointers with source URL, matched public heading and retrieval date; galleries must never borrow images from other properties.
-
-- Build every enquiry with the shared WhatsApp URL builder; stay-detail requests validate dates before an explicit outbound click, while context-only enquiries omit unknown fields. This keeps handoffs consistent without inventing delivery.
-- Canonical listing links use the current project preview origin until a published primary domain exists; strip queries and fragments so shared links never carry profile/search data.
-- Treat official card facts as property-specific and page-level statements as locality guidance only; never infer room facilities or proximity from photographs.
-
-## Local-only Operations Console
-- Keep /admin in an isolated layout and versioned browser provider; customer catalogue and selections are never written by admin actions, so local training cannot change public stay facts.
-- Normalize training entities and enforce all mutations through pure validated operations in the admin model; availability is unknown without a date cell, and reservations require an approved date-specific quote and explicit action.
-- Treat admin roles as configuration only, not security; no real PII, backend writes, messaging integrations or publication until verified server-side staff auth and deployment access controls exist.
-
-## Local training finance
-- Keep pricing rules, invoice ledgers and integer-paise arithmetic in the isolated finance model, extending existing quotations with immutable snapshots; this prevents rate revisions from rewriting approved offers or issued documents.
-- Preserve the version-1 operations envelope and migrate its missing finance sub-schema to version 2 on browser load; this retains legacy records and customer storage isolation.
-- Financial issue, credit, collection and void actions clear undo history; issued documents must not disappear through general-purpose undo.
-- Use generic training share intents only, never the configured customer routing phone; this avoids transmitting real contact details during local training.
-
-## Acquisition landing
-- `/stay-request` renders outside ExploreShell and must never show property names, cards, photos, prices or availability; ad traffic is requirement-first.
-- Budget preferences live in `budget.ts` (bands lower-inclusive/upper-exclusive, open final band, basis per unit vs group); they are request text only, never quotes or filters, and legacy `budget` keeps its total-INR meaning.
-- Amenity/deposit options live in `amenities.ts` as customer preferences only; never render them as property inclusions or derive deposit amounts. Keeps verified facts separate from wishes.
-- Requirement messages use `buildRequirementUrl`; only whitelisted UTM keys are appended and form data never enters the page URL.
-
-## Super Owners page
-- Keep owner offer wording and calculator/message rules in `owners-model.ts` and long copy (FAQs, checklists, onboarding) in `owners-content.ts`; the page only renders them, so approved commercial wording has one source.
-- Links may pre-select an owner entry point only through `ownerInterest`, re-checked in the route component because the root passes raw search through; this keeps URL text out of WhatsApp messages.
-- Night limits and quick presets come from `stayConfig` everywhere, admin duration checks included; admin package keys stay a separate pricing structure.
+## Toliv architecture
+- Toliv is an independent brand: never add another brand's names, contacts, listings, photos or services. Brand and contact settings live in `src/features/toliv/config.ts`.
+- The contact channel is typed config, unset by default; while unset, external handoffs stay hidden and enquiries are only copied/downloaded on the device. Never claim an enquiry was sent or booked.
+- `/` and `/for-customers` render the same customer page; `/for-owners` the owner page. They are requirement-first: no property names, cards, photos, prices or availability.
+- Night limits and presets come from `stayConfig` in `stay-rules.ts` everywhere, admin included, so one rule governs all journeys.
+- Approved owner offer wording and calculator rules live in `owners-model.ts`, long copy in `*-content.ts`; pages only render them. Do not add payout triggers, savings claims, reviews or statistics.
+- Links preselect a persona/owner entry only through whitelisted ids (`customerIntent`, `ownerInterest`) so URL text never enters summaries.
+- /admin stays an isolated local training console: configuration-only roles, no real PII, backend writes or messaging until verified staff auth exists.

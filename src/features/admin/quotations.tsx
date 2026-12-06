@@ -1,11 +1,11 @@
-import { dailyBudgetText } from "@/features/explore/budget";
+import { dailyBudgetText } from "@/features/toliv/budget";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eye, Check, Pencil, Share2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { addNights, nights } from "@/features/explore/inventory";
+import { addNights, nights } from "@/features/toliv/stay-rules";
 import { useAdmin } from "./state";
 import { today, matchingEnquiries, type Quote } from "./model";
 import { priceStay, inr, quoteStatus, type QuoteInput } from "./finance-model";

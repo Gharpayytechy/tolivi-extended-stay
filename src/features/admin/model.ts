@@ -15,7 +15,7 @@ import {
   stayConfig,
   canonicalListingUrl,
   cleanPropertyLink,
-} from "@/features/explore/inventory";
+} from "@/features/toliv/stay-rules";
 import { z } from "zod";
 export const stages = [
   "New",
@@ -975,7 +975,7 @@ export function applyAction(previous: Workspace, action: Action): Workspace {
         to: addNights(start, 60),
         nightly: 1000,
         approved: true,
-        source: "Synthetic training rate — not Gharpayy pricing",
+        source: "Synthetic training rate — not Toliv pricing",
       });
       w.enquiries.push({
         ...blankEnquiry(),

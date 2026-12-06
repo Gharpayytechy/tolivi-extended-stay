@@ -1,12 +1,12 @@
-import { budgetBases, budgetChoices } from '@/features/explore/budget';
-import { accommodationTypes, segments, stayCategories } from '@/features/stay-request/requirement';
+import { budgetBases, budgetChoices } from '@/features/toliv/budget';
+import { accommodationTypes, segments, stayCategories } from '@/features/toliv/stay-rules';
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Pencil, Archive, Columns3, List, Check, Copy, ArrowRight, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { addNights, nights } from '@/features/explore/inventory';
+import { addNights, nights } from '@/features/toliv/stay-rules';
 import { useAdmin } from './state';
 import { blankEnquiry, id, matchingEnquiries, parseEnquiry, quoteMath, stages, today, type Enquiry, type Quote, type Rate, type Stage, type Booking } from './model';
 import { ActionIcon, Confirm, CreateButton, Editor, Empty, Field, Money, OperatorSelect, PageHeading, PropertySelect, Status, Table, Toolbar } from './ui';

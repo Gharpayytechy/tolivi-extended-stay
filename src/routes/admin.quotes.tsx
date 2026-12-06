@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { QuotesPage } from '@/features/admin/pipeline';
-import { exploreHead } from '@/lib/explore-meta';
+import { pageHead } from '@/lib/page-meta';
 export const Route = createFileRoute('/admin/quotes')({
- head:()=>({...exploreHead('Quote operations — local training','Isolated xplore operations training workspace. No live operational data or staff authentication.'), meta:[...exploreHead('Quote operations — local training','Isolated xplore operations training workspace. No live operational data or staff authentication.').meta,{name:'robots',content:'noindex, nofollow'}]}),
+ head:()=>({...pageHead('Quote operations — local training','Isolated Toliv operations training workspace. No live operational data or staff authentication.'), meta:[...pageHead('Quote operations — local training','Isolated Toliv operations training workspace. No live operational data or staff authentication.').meta,{name:'robots',content:'noindex, nofollow'}]}),
  component:QuotesPage,
 });

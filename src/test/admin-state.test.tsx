@@ -1,12 +1,12 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { applyAction, emptyWorkspace, today } from "@/features/admin/model";
-import { addNights } from "@/features/explore/inventory";
+import { addNights } from "@/features/toliv/stay-rules";
 import { AdminProvider, adminStorageKey, useAdmin } from "@/features/admin/state";
 describe("isolated training persistence", () => {
   beforeEach(() => localStorage.clear());
   it("persists CRUD across remount and does not touch customer storage", async () => {
-    localStorage.setItem("gharpayy-xplore-plans-v2", "customer sentinel");
+    localStorage.setItem("gharpayy-Toliv-plans-v2", "customer sentinel");
     const first = renderHook(() => useAdmin(), { wrapper: AdminProvider });
     await waitFor(() => expect(first.result.current.ready).toBe(true));
     act(() => first.result.current.dispatch({ type: "training" }));
@@ -18,7 +18,7 @@ describe("isolated training persistence", () => {
     first.unmount();
     const second = renderHook(() => useAdmin(), { wrapper: AdminProvider });
     await waitFor(() => expect(second.result.current.w.properties).toHaveLength(1));
-    expect(localStorage.getItem("gharpayy-xplore-plans-v2")).toBe("customer sentinel");
+    expect(localStorage.getItem("gharpayy-Toliv-plans-v2")).toBe("customer sentinel");
   });
   it("undo removes a change but preserves audit event", async () => {
     const hook = renderHook(() => useAdmin(), { wrapper: AdminProvider });
@@ -29,7 +29,7 @@ describe("isolated training persistence", () => {
     expect(hook.result.current.w.audit.at(-1)?.action).toBe("undo");
   });
   it("reset clears training records only", async () => {
-    localStorage.setItem("gharpayy-xplore-profile-v1", "profile sentinel");
+    localStorage.setItem("gharpayy-Toliv-profile-v1", "profile sentinel");
     const hook = renderHook(() => useAdmin(), { wrapper: AdminProvider });
     await waitFor(() => expect(hook.result.current.ready).toBe(true));
     act(() => hook.result.current.dispatch({ type: "training" }));
@@ -37,7 +37,7 @@ describe("isolated training persistence", () => {
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem(adminStorageKey) ?? "{}")["enquiries"]).toEqual([]),
     );
-    expect(localStorage.getItem("gharpayy-xplore-profile-v1")).toBe("profile sentinel");
+    expect(localStorage.getItem("gharpayy-Toliv-profile-v1")).toBe("profile sentinel");
   });
   it("migrates version-one rate records during load", async () => {
     const w = applyAction(emptyWorkspace(), { type: "training" });

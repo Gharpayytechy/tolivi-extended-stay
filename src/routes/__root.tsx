@@ -13,9 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { DemoProvider } from '@/features/explore/demo-state';
-import { LocalProfileProvider } from '@/features/explore/local-profile';
-import { ExploreShell } from '@/features/explore/shared';
+import { TolivShell } from '@/features/toliv/ui';
 import { Button } from '@/components/ui/button';
 
 function NotFoundComponent() {
@@ -86,20 +84,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "xplore by Gharpayy" },
-      { name: "description", content: "A home for everything life brings next. Furnished stays for life’s transitions in Bengaluru." },
-      { name: "author", content: "Gharpayy" },
-      { property: "og:title", content: "xplore by Gharpayy" },
-      { property: "og:description", content: "A home for everything life brings next." },
+      { title: "Toliv" },
+      { name: "description", content: "Furnished, flexible stays of 3–28 nights in Bengaluru." },
+      { name: "author", content: "Toliv" },
+      { property: "og:title", content: "Toliv" },
+      { property: "og:description", content: "Furnished, flexible stays of 3–28 nights in Bengaluru." },
+      { property: "og:site_name", content: "Toliv" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap' },
     ],
   }),
@@ -125,12 +124,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const admin = useRouterState({select: s=>s.location.pathname === "/admin" || s.location.pathname.startsWith("/admin/") || s.location.pathname === "/stay-request"});
+  const admin = useRouterState({select: s=>s.location.pathname === "/admin" || s.location.pathname.startsWith("/admin/")});
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      {admin ? <Outlet /> : <LocalProfileProvider><DemoProvider><ExploreShell><Outlet /></ExploreShell></DemoProvider></LocalProfileProvider>}
+      {admin ? <Outlet /> : <TolivShell><Outlet /></TolivShell>}
     </QueryClientProvider>
   );
 }

@@ -6,7 +6,7 @@ import {
   emptyFilters,
   type Workspace,
 } from "@/features/admin/model";
-import { addNights } from "@/features/explore/inventory";
+import { addNights } from "@/features/toliv/stay-rules";
 import {
   blankPricing,
   expiryMs,

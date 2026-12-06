@@ -10,11 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CompaniesRouteImport } from './routes/companies'
-import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as LoginRouteImport } from './routes/login'
+import { Route as ForCustomersRouteImport } from './routes/for-customers'
+import { Route as ForOwnersRouteImport } from './routes/for-owners'
 import { Route as RelocateRouteImport } from './routes/relocate'
 import { Route as StayRequestRouteImport } from './routes/stay-request'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -30,23 +29,12 @@ import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminTasksRouteImport } from './routes/admin.tasks'
 import { Route as ExploreIndexRouteImport } from './routes/explore.index'
-import { Route as ExploreBookingRouteImport } from './routes/explore.booking'
-import { Route as ExploreCorporateRouteImport } from './routes/explore.corporate'
+import { Route as ExploreSplatRouteImport } from './routes/explore.$'
 import { Route as ExploreForOwnersRouteImport } from './routes/explore.for-owners'
-import { Route as ExploreSavedRouteImport } from './routes/explore.saved'
-import { Route as ExploreSearchRouteImport } from './routes/explore.search'
-import { Route as ExploreTripsRouteImport } from './routes/explore.trips'
-import { Route as JourneysSlugRouteImport } from './routes/journeys.$slug'
-import { Route as ExploreStayIdRouteImport } from './routes/explore.stay.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccountRoute = AccountRouteImport.update({
-  id: '/account',
-  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -59,14 +47,14 @@ const CompaniesRoute = CompaniesRouteImport.update({
   path: '/companies',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
+const ForCustomersRoute = ForCustomersRouteImport.update({
+  id: '/for-customers',
+  path: '/for-customers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const ForOwnersRoute = ForOwnersRouteImport.update({
+  id: '/for-owners',
+  path: '/for-owners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RelocateRoute = RelocateRouteImport.update({
@@ -140,58 +128,27 @@ const AdminTasksRoute = AdminTasksRouteImport.update({
   getParentRoute: () => AdminRoute,
 } as any)
 const ExploreIndexRoute = ExploreIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreBookingRoute = ExploreBookingRouteImport.update({
-  id: '/booking',
-  path: '/booking',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreCorporateRoute = ExploreCorporateRouteImport.update({
-  id: '/corporate',
-  path: '/corporate',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreForOwnersRoute = ExploreForOwnersRouteImport.update({
-  id: '/for-owners',
-  path: '/for-owners',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreSavedRoute = ExploreSavedRouteImport.update({
-  id: '/saved',
-  path: '/saved',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreSearchRoute = ExploreSearchRouteImport.update({
-  id: '/search',
-  path: '/search',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const ExploreTripsRoute = ExploreTripsRouteImport.update({
-  id: '/trips',
-  path: '/trips',
-  getParentRoute: () => ExploreRoute,
-} as any)
-const JourneysSlugRoute = JourneysSlugRouteImport.update({
-  id: '/journeys/$slug',
-  path: '/journeys/$slug',
+  id: '/explore/',
+  path: '/explore/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExploreStayIdRoute = ExploreStayIdRouteImport.update({
-  id: '/stay/$id',
-  path: '/stay/$id',
-  getParentRoute: () => ExploreRoute,
+const ExploreSplatRoute = ExploreSplatRouteImport.update({
+  id: '/explore/$',
+  path: '/explore/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreForOwnersRoute = ExploreForOwnersRouteImport.update({
+  id: '/explore/for-owners',
+  path: '/explore/for-owners',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/companies': typeof CompaniesRoute
-  '/explore': typeof ExploreRouteWithChildren
-  '/login': typeof LoginRoute
+  '/for-customers': typeof ForCustomersRoute
+  '/for-owners': typeof ForOwnersRoute
   '/relocate': typeof RelocateRoute
   '/stay-request': typeof StayRequestRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -205,22 +162,16 @@ export interface FileRoutesByFullPath {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
-  '/explore/booking': typeof ExploreBookingRoute
-  '/explore/corporate': typeof ExploreCorporateRoute
+  '/explore/$': typeof ExploreSplatRoute
   '/explore/for-owners': typeof ExploreForOwnersRoute
-  '/explore/saved': typeof ExploreSavedRoute
-  '/explore/search': typeof ExploreSearchRoute
-  '/explore/trips': typeof ExploreTripsRoute
-  '/journeys/$slug': typeof JourneysSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/explore/': typeof ExploreIndexRoute
-  '/explore/stay/$id': typeof ExploreStayIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/companies': typeof CompaniesRoute
-  '/login': typeof LoginRoute
+  '/for-customers': typeof ForCustomersRoute
+  '/for-owners': typeof ForOwnersRoute
   '/relocate': typeof RelocateRoute
   '/stay-request': typeof StayRequestRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -234,25 +185,18 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
-  '/explore/booking': typeof ExploreBookingRoute
-  '/explore/corporate': typeof ExploreCorporateRoute
+  '/explore/$': typeof ExploreSplatRoute
   '/explore/for-owners': typeof ExploreForOwnersRoute
-  '/explore/saved': typeof ExploreSavedRoute
-  '/explore/search': typeof ExploreSearchRoute
-  '/explore/trips': typeof ExploreTripsRoute
-  '/journeys/$slug': typeof JourneysSlugRoute
   '/admin': typeof AdminIndexRoute
   '/explore': typeof ExploreIndexRoute
-  '/explore/stay/$id': typeof ExploreStayIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/account': typeof AccountRoute
   '/admin': typeof AdminRouteWithChildren
   '/companies': typeof CompaniesRoute
-  '/explore': typeof ExploreRouteWithChildren
-  '/login': typeof LoginRoute
+  '/for-customers': typeof ForCustomersRoute
+  '/for-owners': typeof ForOwnersRoute
   '/relocate': typeof RelocateRoute
   '/stay-request': typeof StayRequestRoute
   '/admin/bookings': typeof AdminBookingsRoute
@@ -266,26 +210,19 @@ export interface FileRoutesById {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tasks': typeof AdminTasksRoute
-  '/explore/booking': typeof ExploreBookingRoute
-  '/explore/corporate': typeof ExploreCorporateRoute
+  '/explore/$': typeof ExploreSplatRoute
   '/explore/for-owners': typeof ExploreForOwnersRoute
-  '/explore/saved': typeof ExploreSavedRoute
-  '/explore/search': typeof ExploreSearchRoute
-  '/explore/trips': typeof ExploreTripsRoute
-  '/journeys/$slug': typeof JourneysSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/explore/': typeof ExploreIndexRoute
-  '/explore/stay/$id': typeof ExploreStayIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/account'
     | '/admin'
     | '/companies'
-    | '/explore'
-    | '/login'
+    | '/for-customers'
+    | '/for-owners'
     | '/relocate'
     | '/stay-request'
     | '/admin/bookings'
@@ -299,22 +236,16 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/settings'
     | '/admin/tasks'
-    | '/explore/booking'
-    | '/explore/corporate'
+    | '/explore/$'
     | '/explore/for-owners'
-    | '/explore/saved'
-    | '/explore/search'
-    | '/explore/trips'
-    | '/journeys/$slug'
     | '/admin/'
     | '/explore/'
-    | '/explore/stay/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/account'
     | '/companies'
-    | '/login'
+    | '/for-customers'
+    | '/for-owners'
     | '/relocate'
     | '/stay-request'
     | '/admin/bookings'
@@ -328,24 +259,17 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/settings'
     | '/admin/tasks'
-    | '/explore/booking'
-    | '/explore/corporate'
+    | '/explore/$'
     | '/explore/for-owners'
-    | '/explore/saved'
-    | '/explore/search'
-    | '/explore/trips'
-    | '/journeys/$slug'
     | '/admin'
     | '/explore'
-    | '/explore/stay/$id'
   id:
     | '__root__'
     | '/'
-    | '/account'
     | '/admin'
     | '/companies'
-    | '/explore'
-    | '/login'
+    | '/for-customers'
+    | '/for-owners'
     | '/relocate'
     | '/stay-request'
     | '/admin/bookings'
@@ -359,28 +283,23 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/settings'
     | '/admin/tasks'
-    | '/explore/booking'
-    | '/explore/corporate'
+    | '/explore/$'
     | '/explore/for-owners'
-    | '/explore/saved'
-    | '/explore/search'
-    | '/explore/trips'
-    | '/journeys/$slug'
     | '/admin/'
     | '/explore/'
-    | '/explore/stay/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccountRoute: typeof AccountRoute
   AdminRoute: typeof AdminRouteWithChildren
   CompaniesRoute: typeof CompaniesRoute
-  ExploreRoute: typeof ExploreRouteWithChildren
-  LoginRoute: typeof LoginRoute
+  ForCustomersRoute: typeof ForCustomersRoute
+  ForOwnersRoute: typeof ForOwnersRoute
   RelocateRoute: typeof RelocateRoute
   StayRequestRoute: typeof StayRequestRoute
-  JourneysSlugRoute: typeof JourneysSlugRoute
+  ExploreSplatRoute: typeof ExploreSplatRoute
+  ExploreForOwnersRoute: typeof ExploreForOwnersRoute
+  ExploreIndexRoute: typeof ExploreIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -390,13 +309,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/account': {
-      id: '/account'
-      path: '/account'
-      fullPath: '/account'
-      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -413,18 +325,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompaniesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
+    '/for-customers': {
+      id: '/for-customers'
+      path: '/for-customers'
+      fullPath: '/for-customers'
+      preLoaderRoute: typeof ForCustomersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/for-owners': {
+      id: '/for-owners'
+      path: '/for-owners'
+      fullPath: '/for-owners'
+      preLoaderRoute: typeof ForOwnersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/relocate': {
@@ -527,66 +439,24 @@ declare module '@tanstack/react-router' {
     }
     '/explore/': {
       id: '/explore/'
-      path: '/'
+      path: '/explore'
       fullPath: '/explore/'
       preLoaderRoute: typeof ExploreIndexRouteImport
-      parentRoute: typeof ExploreRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/explore/booking': {
-      id: '/explore/booking'
-      path: '/booking'
-      fullPath: '/explore/booking'
-      preLoaderRoute: typeof ExploreBookingRouteImport
-      parentRoute: typeof ExploreRoute
-    }
-    '/explore/corporate': {
-      id: '/explore/corporate'
-      path: '/corporate'
-      fullPath: '/explore/corporate'
-      preLoaderRoute: typeof ExploreCorporateRouteImport
-      parentRoute: typeof ExploreRoute
+    '/explore/$': {
+      id: '/explore/$'
+      path: '/explore/$'
+      fullPath: '/explore/$'
+      preLoaderRoute: typeof ExploreSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/explore/for-owners': {
       id: '/explore/for-owners'
-      path: '/for-owners'
+      path: '/explore/for-owners'
       fullPath: '/explore/for-owners'
       preLoaderRoute: typeof ExploreForOwnersRouteImport
-      parentRoute: typeof ExploreRoute
-    }
-    '/explore/saved': {
-      id: '/explore/saved'
-      path: '/saved'
-      fullPath: '/explore/saved'
-      preLoaderRoute: typeof ExploreSavedRouteImport
-      parentRoute: typeof ExploreRoute
-    }
-    '/explore/search': {
-      id: '/explore/search'
-      path: '/search'
-      fullPath: '/explore/search'
-      preLoaderRoute: typeof ExploreSearchRouteImport
-      parentRoute: typeof ExploreRoute
-    }
-    '/explore/trips': {
-      id: '/explore/trips'
-      path: '/trips'
-      fullPath: '/explore/trips'
-      preLoaderRoute: typeof ExploreTripsRouteImport
-      parentRoute: typeof ExploreRoute
-    }
-    '/journeys/$slug': {
-      id: '/journeys/$slug'
-      path: '/journeys/$slug'
-      fullPath: '/journeys/$slug'
-      preLoaderRoute: typeof JourneysSlugRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/explore/stay/$id': {
-      id: '/explore/stay/$id'
-      path: '/stay/$id'
-      fullPath: '/explore/stay/$id'
-      preLoaderRoute: typeof ExploreStayIdRouteImport
-      parentRoute: typeof ExploreRoute
     }
   }
 }
@@ -623,41 +493,17 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
-interface ExploreRouteChildren {
-  ExploreBookingRoute: typeof ExploreBookingRoute
-  ExploreCorporateRoute: typeof ExploreCorporateRoute
-  ExploreForOwnersRoute: typeof ExploreForOwnersRoute
-  ExploreSavedRoute: typeof ExploreSavedRoute
-  ExploreSearchRoute: typeof ExploreSearchRoute
-  ExploreTripsRoute: typeof ExploreTripsRoute
-  ExploreIndexRoute: typeof ExploreIndexRoute
-  ExploreStayIdRoute: typeof ExploreStayIdRoute
-}
-
-const ExploreRouteChildren: ExploreRouteChildren = {
-  ExploreBookingRoute: ExploreBookingRoute,
-  ExploreCorporateRoute: ExploreCorporateRoute,
-  ExploreForOwnersRoute: ExploreForOwnersRoute,
-  ExploreSavedRoute: ExploreSavedRoute,
-  ExploreSearchRoute: ExploreSearchRoute,
-  ExploreTripsRoute: ExploreTripsRoute,
-  ExploreIndexRoute: ExploreIndexRoute,
-  ExploreStayIdRoute: ExploreStayIdRoute,
-}
-
-const ExploreRouteWithChildren =
-  ExploreRoute._addFileChildren(ExploreRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccountRoute: AccountRoute,
   AdminRoute: AdminRouteWithChildren,
   CompaniesRoute: CompaniesRoute,
-  ExploreRoute: ExploreRouteWithChildren,
-  LoginRoute: LoginRoute,
+  ForCustomersRoute: ForCustomersRoute,
+  ForOwnersRoute: ForOwnersRoute,
   RelocateRoute: RelocateRoute,
   StayRequestRoute: StayRequestRoute,
-  JourneysSlugRoute: JourneysSlugRoute,
+  ExploreSplatRoute: ExploreSplatRoute,
+  ExploreForOwnersRoute: ExploreForOwnersRoute,
+  ExploreIndexRoute: ExploreIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
